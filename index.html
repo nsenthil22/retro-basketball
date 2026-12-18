@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c20">
+  <meta name="description" content="Small pixels. Big game. Play an original arcade basketball game, build your roster, and chase a championship.">
+  <title>Retro Basketball — Small pixels. Big game.</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-ball" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3v26M6 6c12 6 12 14 0 20M26 6c-12 6-12 14 0 20"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6m0-6-5 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="i-oak" viewBox="0 0 48 48"><path d="M24 3 8 21h8L5 33h14v11h10V33h14L32 21h8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tempo" viewBox="0 0 48 48"><path d="M27 3 8 28h14l-3 17 21-28H26z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="m24 4 6 13 14 2-10 10 2 15-12-7-12 7 2-15L4 19l14-2z" fill="currentColor" stroke="none"/></symbol>
+  </defs></svg>
+  <div class="site-shell">
+    <header class="site-header">
+      <a href="#court" class="brand" aria-label="Retro Basketball home"><span class="brand-mark"><svg><use href="#i-ball"/></svg></span><span class="brand-type">RETRO<span>BASKETBALL</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="court" aria-current="page">The court</button>
+        <button class="nav-tab" data-view="roster">My roster</button>
+        <button class="nav-tab" data-view="league">The league</button>
+      </nav>
+      <div class="header-tools"><span class="season-tag" id="season-tag">SEASON 01</span><button class="icon-button" id="sound-button" aria-label="Turn sound on" title="Turn sound on"><svg><use href="#i-mute"/></svg></button><button class="help-button" id="help-button" aria-label="How to play">?</button></div>
+    </header>
+
+    <main>
+      <section id="court-view" class="view">
+        <div class="hero">
+          <div><div class="eyebrow"><span class="tiny-square"></span> THE GOLDEN ERA. YOUR NEXT CHAPTER.</div><h1>SMALL PIXELS.<br><span>BIG GAME.</span><span class="hero-star" aria-hidden="true">✳</span></h1></div>
+          <div class="hero-aside"><span class="small-label">YOUR FRANCHISE</span><div class="franchise-name"><svg><use href="#i-oak"/></svg> Oakland Oaks</div><div class="franchise-meta"><span id="hero-record">0 W — 0 L</span><span class="separator"></span><span id="hero-week">Opening night</span></div><p>A little old school. A lot of heart.</p></div>
+        </div>
+        <div class="play-layout">
+          <div class="court-column">
+            <section class="arena" id="arena" aria-label="Basketball game">
+              <div class="arena-top"><span><i class="live-dot"></i> OAKLAND ARENA</span><div><span class="arena-format">3 ON 3</span><button class="icon-button compact" id="pause-button" aria-label="Pause game" title="Pause (P)" disabled><svg><use href="#i-pause"/></svg></button><button class="icon-button compact" id="fullscreen-button" aria-label="Full screen" title="Full screen"><svg><use href="#i-expand"/></svg></button></div></div>
+              <div class="scoreboard">
+                <div class="score-team home-team"><span class="mini-crest mint"><svg><use href="#i-oak"/></svg></span><div><span class="team-city">OAKLAND</span><strong id="home-short">OAK</strong><span class="team-indicator">HOME</span></div><span class="score" id="home-score">00</span></div>
+                <div class="game-clock"><span id="period">PREGAME</span><strong id="clock">0:45</strong><div>SHOT <b id="shot-clock">24</b></div></div>
+                <div class="score-team away-team"><span class="score" id="away-score">00</span><div><span class="team-city" id="away-city">BROOKLYN</span><strong id="away-short">BKN</strong><span class="team-indicator">AWAY</span></div><span class="mini-crest lavender" id="away-crest"><svg><use href="#i-tempo"/></svg></span></div>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="game-canvas" width="960" height="520" tabindex="0" aria-label="Basketball court. Move with WASD or arrow keys. Hold and release Space to shoot. X to pass. P to pause.">Your browser needs canvas support to play Retro Basketball.</canvas>
+                <div class="game-overlay" id="game-overlay"><div class="overlay-card" id="overlay-content"><span class="eyebrow">THE SEASON STARTS HERE</span><h2>LET’S PLAY BALL.</h2><p>Three players. One court. All you.</p><button class="primary-button" id="start-button">TIP OFF <svg><use href="#i-arrow"/></svg></button><span class="overlay-note">4 quarters · 3 minutes · endless buckets</span></div></div>
+                <div class="canvas-badge"><span class="tiny-square"></span> THE OAKLAND COLISEUM <span>1993</span></div>
+              </div>
+              <div class="game-ticker"><span class="ticker-label">COURTSIDE</span><span id="game-message" role="status">The lights are on. Your legacy is waiting.</span><span class="ticker-dots" aria-hidden="true">▰ ▰ ▰</span></div>
+            </section>
+            <div class="control-bar"><div><kbd>W</kbd><span class="key-trio"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Move</span></div><i></i><div><kbd class="wide-key">SPACE</kbd><span>Hold & release to shoot</span></div><i></i><div><kbd>X</kbd><span>Pass</span></div><button class="text-button" id="controls-help">The playbook <span>↗</span></button></div>
+            <div class="touch-controls" aria-label="Touch game controls"><div class="dpad"><button data-action="up" aria-label="Move up">↑</button><button data-action="left" aria-label="Move left">←</button><button data-action="down" aria-label="Move down">↓</button><button data-action="right" aria-label="Move right">→</button></div><button data-action="pass" class="touch-pass">PASS</button><button data-action="shoot" class="touch-shoot">HOLD TO SHOOT</button></div>
+            <div class="game-stats"><div><span class="small-label">FIELD GOALS</span><strong id="stat-fg">0 <em>/ 0</em></strong></div><div><span class="small-label">THREE POINTERS</span><strong id="stat-threes">0</strong></div><div><span class="small-label">SHOT ACCURACY</span><strong id="stat-pct">— <em>%</em></strong></div><div class="stats-decoration"><svg><use href="#i-ball"/></svg><span>NOTHING<br>BUT NET.</span></div></div>
+          </div>
+          <aside class="sidebar">
+            <section class="matchup-card"><div class="card-heading"><span class="small-label" id="matchup-label">UP NEXT</span><span id="matchup-week">01 / 05</span></div><div class="matchup-logos"><span class="large-crest mint"><svg><use href="#i-oak"/></svg></span><span class="versus">VS</span><span class="large-crest lavender" id="matchup-crest"><svg><use href="#i-tempo"/></svg></span></div><div class="matchup-names"><div>OAKLAND<span>OAKS</span></div><div id="matchup-away">BROOKLYN<span>TEMPO</span></div></div><div class="matchup-divider"></div><div class="matchup-info"><span>REGULAR SEASON</span><span class="home-badge">HOME</span></div><div class="difficulty-row"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="rookie">Rookie</option><option value="pro">Pro</option><option value="allstar">All-Star</option></select></div><button class="secondary-button" id="practice-button">Practice court <span>↗</span></button></section>
+            <section class="coach-card"><div class="coach-kicker"><span class="pixel-whistle" aria-hidden="true">▞</span> COACH’S CORNER</div><h3>Earn your buckets.</h3><p>A <span>green release</span> boosts your odds. Get closer. Get open. Every shot can miss.</p><div class="sample-meter" aria-hidden="true"><span></span><i></i></div><div class="meter-labels"><span>TOO EARLY</span><span>GOOD RELEASE</span><span>TOO LATE</span></div><div class="coach-bottom"><span>↳</span> Watch your make chance below the meter.</div></section>
+            <button class="roster-promo" data-view="roster"><span class="stacked-avatars" aria-hidden="true"><i>3</i><i>11</i><i>32</i></span><span>MEET YOUR STARTING 3<small>Big potential. Bigger dreams.</small></span><b>↗</b></button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="roster-view" class="view" hidden><div class="section-hero"><div><div class="eyebrow"><span class="tiny-square"></span> OAKLAND OAKS · TEAM MANAGEMENT</div><h1>THE STARTING <span>THREE.</span></h1><p>Homegrown talent. Championship ambition. Make this team yours.</p></div><div class="credit-balance"><span class="small-label">TRAINING CREDITS</span><strong><span id="credit-count">2</span> <i>✦</i></strong><small>Earn credits every game.</small></div></div><div class="roster-grid" id="roster-grid"></div><div class="info-banner"><span>✦</span><p>Every win earns <b>2 credits</b>. Every loss earns <b>1</b>. Spend 2 credits to improve an attribute by one star.</p><button class="text-button" data-view="court">Back to the court ↗</button></div></section>
+
+      <section id="league-view" class="view" hidden><div class="section-hero"><div><div class="eyebrow"><span class="tiny-square"></span> SIX TEAMS. ONE TROPHY.</div><h1>CHASE THE <span>BANNER.</span></h1><p id="league-subtitle">Five games to make your mark. Finish on top to bring it home.</p></div><div class="league-season"><span class="small-label">SEASON</span><strong id="league-season-number">01</strong></div></div><div class="league-grid"><section class="standings-card"><div class="panel-heading"><h2>THE STANDINGS</h2><span class="small-label">REGULAR SEASON</span></div><table><thead><tr><th scope="col">RANK</th><th scope="col">TEAM</th><th scope="col">W</th><th scope="col">L</th><th scope="col">PCT</th></tr></thead><tbody id="standings-body"></tbody></table></section><section class="schedule-card"><div class="panel-heading"><h2>YOUR SCHEDULE</h2><span class="small-label">5 GAMES</span></div><div id="schedule-list"></div><button class="primary-button" id="league-play-button">PLAY NEXT GAME <svg><use href="#i-arrow"/></svg></button></section></div></section>
+    </main>
+    <footer><span><span class="footer-mark">RB</span> OLD SCHOOL FEEL. NEW SCHOOL GAME.</span><span>MADE FOR THE LOVE OF THE GAME <span class="mint-text">✳</span></span></footer>
+  </div>
+  <dialog id="help-dialog"><div class="dialog-top"><span class="eyebrow">THE PLAYBOOK</span><button class="icon-button" id="close-help" aria-label="Close instructions">✕</button></div><h2>GOOD LOOKS.<br><span>GREAT BUCKETS.</span></h2><p>You run the Oaks’ offense. Attack the basket on the <b>right</b>; your defense plays automatically between possessions.</p><div class="help-rows"><div><kbd>WASD / ↑↓←→</kbd><p><b>Move.</b> Get open or drive toward the hoop. You can also tap the court to move.</p></div><div><kbd>SPACE</kbd><p><b>Time your shot.</b> Hold to fill the meter. Release in the green zone to improve your odds. The meter shows your make chance. Range, defenders, and shooting skill all matter; even a good release can miss.</p></div><div><kbd>X</kbd><p><b>Pass.</b> Cycle to a teammate and create a better look.</p></div><div><kbd>P / ESC</kbd><p><b>Take a breather.</b> Pause and resume the game.</p></div></div><div class="help-note">Play four 45-second quarters. Tied game? Sudden-death overtime. Practice mode has no clock pressure.</div><button class="primary-button" id="got-it-button">GOT IT. LET’S HOOP. <svg><use href="#i-arrow"/></svg></button></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

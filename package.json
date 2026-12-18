@@ -1,0 +1,11 @@
+{
+  "name": "retro-basketball",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny basketball game with a big franchise dream.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test *.test.js"
+  }
+}
